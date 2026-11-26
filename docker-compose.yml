@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: product-management-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: product_management
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - product_management_data:/var/lib/postgresql/data
+
+volumes:
+  product_management_data:

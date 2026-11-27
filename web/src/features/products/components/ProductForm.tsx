@@ -1,3 +1,4 @@
+// import { useState} from "react";
 import { useState, type FormEvent } from "react";
 import { productSchema, type ProductFormValues } from "../schemas/productSchema";
 
@@ -5,6 +6,7 @@ interface ProductFormProps {
   initialValues: ProductFormValues;
   isEditing: boolean;
   loading: boolean;
+  // lazy: boolean;
   onSubmit: (data: ProductFormValues) => void;
 }
 
@@ -12,6 +14,7 @@ function ProductForm({
   initialValues,
   isEditing,
   loading,
+  // lazy,
   onSubmit,
 }: ProductFormProps) {
   const [errors, setErrors] = useState<Partial<Record<keyof ProductFormValues, string>>>({});
@@ -81,6 +84,7 @@ function ProductForm({
           className="form-textarea"
           aria-invalid={Boolean(errors.description)}
         />
+        {/* Bottom Error line */}
         {errors.description && <p className="field-error">{errors.description}</p>}
         <p className="field-hint">Up to 2,000 characters.</p>
       </div>
@@ -148,14 +152,14 @@ function ProductForm({
           required
           minLength={1}
           maxLength={100}
-          pattern="[A-Za-z]+( [A-Za-z]+)*"
+          pattern="[A-Za-z]+([ &-]*[A-Za-z]+)*"
           defaultValue={initialValues.category}
           placeholder="e.g. Home Appliances"
           className="form-input"
           aria-invalid={Boolean(errors.category)}
         />
         {errors.category && <p className="field-error">{errors.category}</p>}
-        <p className="field-hint">Letters and spaces only, up to 100 characters.</p>
+        <p className="field-hint">Use letters, spaces, &amp; or hyphens (up to 100 characters).</p>
       </div>
 
       <div className="flex justify-end gap-3">

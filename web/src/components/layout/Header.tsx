@@ -9,7 +9,7 @@ function Header() {
 
         <Link to="/products" className="brand">
           <span className="brand-mark"><Package size={17} strokeWidth={2} /></span>
-          <span>Product Desk</span>
+          <span>Product Management</span>
         </Link>
 
       </div>

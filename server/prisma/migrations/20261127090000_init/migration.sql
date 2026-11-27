@@ -1,4 +1,3 @@
--- CreateTable
 CREATE TABLE "products" (
     "id" SERIAL NOT NULL,
     "name" VARCHAR(150) NOT NULL,

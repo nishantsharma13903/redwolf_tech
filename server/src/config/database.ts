@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, Prisma } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
@@ -11,4 +11,5 @@ export const closeDatabase = async (): Promise<void> => {
   await prisma.$disconnect();
 };
 
+// export default {prisma};
 export default prisma;

@@ -19,6 +19,7 @@ function ProductTable({ products, onDelete }: ProductTableProps) {
   return (
     <div className="panel table-shell">
       <div className="table-scroll">
+        {/* table for PRODUCTS */}
       <table className="product-table">
         <colgroup>
           <col className="product-col" /><col className="price-col" /><col className="quantity-col" />

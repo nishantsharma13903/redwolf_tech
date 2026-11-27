@@ -10,10 +10,10 @@ datasource db {
 model Product {
   id          Int      @id @default(autoincrement())
   name        String   @db.VarChar(150)
-  description String   @default("") @db.Text
+  description String   @default("") @db.VarChar(2000)
   price       Decimal  @db.Decimal(10, 2)
   quantity    Int
-  category    String   @default("") @db.VarChar(100)
+  category    String   @db.VarChar(100)
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@map("products")

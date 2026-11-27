@@ -25,15 +25,15 @@ function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
+      <div className="panel w-full max-w-md p-6 shadow-xl">
 
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="rounded-full bg-red-100 p-3">
-              <AlertTriangle className="text-red-600" size={22} />
+            <div className="rounded-full bg-[#f3eee8] p-3">
+              <AlertTriangle className="text-[#77583d]" size={20} />
             </div>
 
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="text-lg font-semibold text-[#332d28]">
               {title}
             </h2>
           </div>
@@ -57,7 +57,7 @@ function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-lg border px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+            className="secondary-button disabled:opacity-50"
           >
             {cancelText}
           </button>
@@ -66,7 +66,7 @@ function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="primary-button disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Deleting..." : confirmText}
           </button>

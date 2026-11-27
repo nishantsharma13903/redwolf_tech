@@ -82,18 +82,18 @@ function ProductFormPage() {
     <div className="mx-auto max-w-2xl space-y-6">
 
       <div>
-        <h1 className="text-2xl font-bold">
+        <h1 className="page-title">
           {isEditing ? "Edit Product" : "Add Product"}
         </h1>
 
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="page-subtitle">
           {isEditing
             ? "Update product information."
             : "Enter details to create a new product."}
         </p>
       </div>
 
-      <div className="rounded-xl border bg-white p-6">
+      <div className="panel p-6 sm:p-8">
         <ProductForm
           initialValues={values}
           isEditing={isEditing}

@@ -4,10 +4,10 @@ import Header from "./Header";
 
 function MainLayout() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="app-shell">
       <Header />
 
-      <main className="mx-auto max-w-7xl px-6 py-8">
+      <main className="page-wrap">
         <Outlet />
       </main>
     </div>

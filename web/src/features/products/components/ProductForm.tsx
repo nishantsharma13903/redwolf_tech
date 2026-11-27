@@ -48,7 +48,7 @@ function ProductForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label htmlFor="name" className="mb-1 block text-sm font-medium">
+        <label htmlFor="name" className="field-label">
           Product Name *
         </label>
         <input
@@ -56,16 +56,19 @@ function ProductForm({
           name="name"
           type="text"
           required
+          maxLength={150}
           aria-invalid={Boolean(errors.name)}
+          aria-describedby={errors.name ? "name-error" : undefined}
           defaultValue={initialValues.name}
           placeholder="Enter product name"
-          className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500"
+          className="form-input"
         />
-        {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
+        {errors.name && <p id="name-error" className="field-error">{errors.name}</p>}
+        <p className="field-hint">Up to 150 characters.</p>
       </div>
 
       <div>
-        <label htmlFor="description" className="mb-1 block text-sm font-medium">
+        <label htmlFor="description" className="field-label">
           Description
         </label>
         <textarea
@@ -74,73 +77,99 @@ function ProductForm({
           defaultValue={initialValues.description}
           placeholder="Enter product description"
           rows={4}
-          className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-blue-500"
+          maxLength={2000}
+          className="form-textarea"
+          aria-invalid={Boolean(errors.description)}
         />
+        {errors.description && <p className="field-error">{errors.description}</p>}
+        <p className="field-hint">Up to 2,000 characters.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label htmlFor="price" className="mb-1 block text-sm font-medium">
+          <label htmlFor="price" className="field-label">
             Price *
           </label>
           <input
             id="price"
             name="price"
             type="number"
-            min="0"
+            min="0.01"
+            max="99999999.99"
             step="0.01"
             required
             aria-invalid={Boolean(errors.price)}
-            defaultValue={initialValues.price}
-            className="w-full rounded-lg border border-gray-300 p-3"
+            aria-describedby={errors.price ? "price-error" : undefined}
+            defaultValue={initialValues.price || ""}
+            onBlur={(event) => {
+              if (event.currentTarget.value) {
+                event.currentTarget.value = String(Number(event.currentTarget.value));
+              }
+            }}
+            className="form-input"
           />
-          {errors.price && <p className="mt-1 text-sm text-red-600">{errors.price}</p>}
+          {errors.price && <p id="price-error" className="field-error">{errors.price}</p>}
         </div>
 
         <div>
-          <label htmlFor="quantity" className="mb-1 block text-sm font-medium">
+          <label htmlFor="quantity" className="field-label">
             Quantity *
           </label>
           <input
             id="quantity"
             name="quantity"
             type="number"
-            min="0"
+            min="1"
+            max="2147483647"
             step="1"
             required
             aria-invalid={Boolean(errors.quantity)}
-            defaultValue={initialValues.quantity}
-            className="w-full rounded-lg border border-gray-300 p-3"
+            aria-describedby={errors.quantity ? "quantity-error" : undefined}
+            defaultValue={initialValues.quantity || ""}
+            onBlur={(event) => {
+              if (event.currentTarget.value) {
+                event.currentTarget.value = String(Number(event.currentTarget.value));
+              }
+            }}
+            className="form-input"
           />
-          {errors.quantity && <p className="mt-1 text-sm text-red-600">{errors.quantity}</p>}
+          {errors.quantity && <p id="quantity-error" className="field-error">{errors.quantity}</p>}
         </div>
       </div>
 
       <div>
-        <label htmlFor="category" className="mb-1 block text-sm font-medium">
-          Category
+        <label htmlFor="category" className="field-label">
+          Category *
         </label>
         <input
           id="category"
           name="category"
+          type="text"
+          required
+          minLength={1}
+          maxLength={100}
+          pattern="[A-Za-z]+( [A-Za-z]+)*"
           defaultValue={initialValues.category}
-          placeholder="Enter category"
-          className="w-full rounded-lg border border-gray-300 p-3"
+          placeholder="e.g. Home Appliances"
+          className="form-input"
+          aria-invalid={Boolean(errors.category)}
         />
+        {errors.category && <p className="field-error">{errors.category}</p>}
+        <p className="field-hint">Letters and spaces only, up to 100 characters.</p>
       </div>
 
       <div className="flex justify-end gap-3">
         <button
           type="button"
           onClick={() => window.history.back()}
-          className="rounded-lg border px-5 py-2.5"
+          className="secondary-button"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-blue-600 px-5 py-2.5 text-white hover:bg-blue-700 disabled:opacity-50"
+          className="primary-button disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? "Saving..." : isEditing ? "Update Product" : "Create Product"}
         </button>

@@ -35,7 +35,7 @@ function ProductDetailsPage() {
     fetchProduct();
   }, [id]);
 
-  if (loading) {
+  if (loading && !invalidId) {
     return (
       <div className="py-20 text-center text-gray-500">
         Loading product details...
@@ -52,7 +52,7 @@ function ProductDetailsPage() {
 
         <Link
           to="/products"
-          className="mt-4 inline-block text-blue-600 hover:underline"
+          className="back-link mt-4 inline-block"
         >
           Back to Products
         </Link>
@@ -61,11 +61,11 @@ function ProductDetailsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+      <div className="mx-auto max-w-3xl space-y-6">
 
       <Link
         to="/products"
-        className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600"
+        className="back-link inline-flex items-center gap-2 text-sm"
       >
         <ArrowLeft size={18} />
         Back to Products
@@ -73,36 +73,36 @@ function ProductDetailsPage() {
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="page-title">
             Product Details
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="page-subtitle">
             View complete product information.
           </p>
         </div>
 
         <Link
           to={`/products/${product.id}/edit`}
-          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+          className="primary-button"
         >
           <Pencil size={16} />
           Edit Product
         </Link>
       </div>
 
-      <div className="rounded-xl border bg-white p-6">
+      <div className="panel p-6 sm:p-8">
 
         <div className="border-b pb-5">
-          <p className="text-sm text-gray-500">
+          <p className="detail-label">
             Product ID: {product.id}
           </p>
 
-          <h2 className="mt-2 text-xl font-semibold">
+          <h2 className="mt-2 break-words text-2xl font-semibold tracking-tight text-[#332d28]">
             {product.name}
           </h2>
 
-          <p className="mt-2 text-gray-500">
+          <p className="description-block mt-3">
             {product.description || "No description available."}
           </p>
         </div>
@@ -110,29 +110,29 @@ function ProductDetailsPage() {
         <div className="grid grid-cols-1 gap-6 py-6 sm:grid-cols-2">
 
           <div>
-            <p className="text-sm text-gray-500">Price</p>
-            <p className="mt-1 text-lg font-semibold">
+            <p className="detail-label">Price</p>
+            <p className="detail-value">
               ₹{product.price.toLocaleString("en-IN")}
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-gray-500">Quantity</p>
-            <p className="mt-1 text-lg font-semibold">
+            <p className="detail-label">Quantity</p>
+            <p className="detail-value">
               {product.quantity}
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-gray-500">Category</p>
-            <p className="mt-1 font-medium">
+            <p className="detail-label">Category</p>
+            <p className="detail-value">
               {product.category || "-"}
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-gray-500">Created Date</p>
-            <p className="mt-1 font-medium">
+            <p className="detail-label">Created Date</p>
+            <p className="detail-value">
               {new Date(product.createdAt).toLocaleDateString("en-IN")}
             </p>
           </div>

@@ -9,11 +9,14 @@ import asyncHandler from "../utils/asyncHandler.js";
 const router = Router();
 
 const productSchema = z.object({
-  name: z.string().trim().min(1, "Product name is required"),
-  description: z.string().optional(),
-  price: z.number().min(0, "Price cannot be negative"),
-  quantity: z.number().int().min(0, "Quantity cannot be negative"),
-  category: z.string().optional(),
+  name: z.string().trim().min(1, "Product name is required").max(150),
+  description: z.string().max(2000).optional(),
+  price: z.number().finite().gt(0, "Price must be greater than 0").max(99_999_999.99)
+    .refine((value) => Number(value.toFixed(2)) === value, "Price can have at most 2 decimal places"),
+  quantity: z.number().int().gt(0, "Quantity must be greater than 0").max(2_147_483_647),
+  category: z.string().trim().min(1, "Category is required")
+    .regex(/^[A-Za-z]+(?: [A-Za-z]+)*$/, "Category can contain letters and spaces only")
+    .max(100),
 });
 
 type ProductInput = z.infer<typeof productSchema>;

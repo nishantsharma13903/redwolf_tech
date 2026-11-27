@@ -10,24 +10,29 @@ interface ProductTableProps {
 function ProductTable({ products, onDelete }: ProductTableProps) {
   if (products.length === 0) {
     return (
-      <div className="rounded-lg border bg-white p-10 text-center">
-        <p className="text-gray-500">No products found.</p>
+      <div className="panel p-10 text-center">
+        <p className="text-[#81776e]">No products found.</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border bg-white">
-      <table className="w-full text-left text-sm">
+    <div className="panel table-shell">
+      <div className="table-scroll">
+      <table className="product-table">
+        <colgroup>
+          <col className="product-col" /><col className="price-col" /><col className="quantity-col" />
+          <col className="category-col" /><col className="date-col" /><col className="actions-col" />
+        </colgroup>
 
-        <thead className="bg-gray-50 text-gray-600">
+        <thead>
           <tr>
             <th className="px-6 py-4">Product</th>
             <th className="px-6 py-4">Price</th>
             <th className="px-6 py-4">Quantity</th>
             <th className="px-6 py-4">Category</th>
             <th className="px-6 py-4">Created Date</th>
-            <th className="px-6 py-4">Actions</th>
+            <th className="px-4 py-4 text-right">Actions</th>
           </tr>
         </thead>
 
@@ -42,6 +47,7 @@ function ProductTable({ products, onDelete }: ProductTableProps) {
         </tbody>
 
       </table>
+      </div>
     </div>
   );
 }

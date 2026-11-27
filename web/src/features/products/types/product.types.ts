@@ -2,10 +2,10 @@
 export interface Product {
   id: number;
   name: string;
-  description?: string;
+  description: string;
   price: number;
   quantity: number;
-  category?: string;
+  category: string;
   createdAt: string;
 }
 
@@ -14,7 +14,7 @@ export interface CreateProductPayload {
   description?: string;
   price: number;
   quantity: number;
-  category?: string;
+  category: string;
 }
 
-export type UpdateProductPayload = Partial<CreateProductPayload>;
+export type UpdateProductPayload = CreateProductPayload;
